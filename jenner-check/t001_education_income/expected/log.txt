@@ -1,0 +1,208 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          *1 - Read in files (mock data standing in for the two .xlsx workbooks);
+5          data income;
+6            input zip median pop;
+7            datalines;
+34         ;
+35         run;
+
+NOTE: The data set WORK.INCOME has 26 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         data grad;
+38           input zip_code __college_grad_;
+39           datalines;
+65         ;
+66         run;
+
+NOTE: The data set WORK.GRAD has 25 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68         *2&3 - Merge files together;
+69         data grad;
+70           set grad;
+71           rename __college_grad_ = CollGrad zip_code=zip;
+72         run;
+
+NOTE: There were 25 observations read from the data set WORK.GRAD.
+NOTE: The data set WORK.GRAD has 25 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         proc contents data=income;
+75         proc contents data=grad;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         proc sort data=income; by zip;
+79         proc sort data=grad; by zip;
+NOTE: There were 26 observations read from the data set WORK.INCOME.
+NOTE: The data set WORK.INCOME has 26 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80         data match noinc nograd;
+NOTE: There were 25 observations read from the data set WORK.GRAD.
+NOTE: The data set WORK.GRAD has 25 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81           merge income (in=a) grad (in=b); by zip;
+82           if a and b then output match;
+83           else if a then output nograd;
+84           else output noinc;
+85
+86         proc contents data=match;
+
+NOTE: There were 26 observations read from the data set WORK.INCOME.
+NOTE: There were 25 observations read from the data set WORK.GRAD.
+NOTE: The data set WORK.MATCH has 24 observations and 4 variables.
+NOTE: The data set WORK.NOINC has 1 observations and 4 variables.
+NOTE: The data set WORK.NOGRAD has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+87         proc contents data=noinc;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         proc contents data=nograd;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91
+92         proc print data=noinc (obs=20);
+93         proc print data=nograd (obs=20);
+
+NOTE: There were 1 observations read from the data set WORK.NOINC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94         run;
+
+NOTE: There were 2 observations read from the data set WORK.NOGRAD.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96
+97         *4a - Quartiles of Coll Grad;
+98         proc univariate data=match;
+99           var CollGrad;
+100        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        *4b - CollGradGroup;
+103        proc format;
+104          value collgradf 1='low' 2='med-low' 3='med-high' 4='high';
+105        data match;
+NOTE: Format COLLGRADF has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106          set match;
+107          if collgrad > 0.19150 then CollGradGrp = 4;
+108          else if collgrad > 0.12375 then CollGradGrp = 3;
+109          else if collgrad > 0.084 then CollGradGrp = 2;
+110          else if collgrad > . then CollGradGrp = 1;
+111          label CollGradGrp="College Graduation Group";
+112          format CollGradGrp collgradf.;
+113
+114        proc contents data=match;
+
+NOTE: There were 24 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.MATCH has 24 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+115        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117        *4c - Median Income Graph;
+118        proc univariate data=match noprint;
+119          histogram median;
+120        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.10 seconds
+      
+
+121
+122        *4d - mean of median by CollGradGrp;
+123        proc means data=match mean;
+124          var median pop;
+125          class collgradgrp;
+126          output out=myout;
+127        proc print data=myout;
+NOTE: The data set WORK.MYOUT has 25 observations and 6 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128          where _type_=1 and _stat_='MEAN';
+129        run;
+
+NOTE: There were 4 observations read from the data set WORK.MYOUT.
+      WHERE (_type_=1) and (_stat_='MEAN');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

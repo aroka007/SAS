@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-15T09:22:51.856537Z",
+  "_captured_run_id": "r_db269bd443164c8abfad0bf7834c5dd1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ASIA has 28 observations and 7 variables.",
+    "NOTE: The data set WORK.EUROPE has 20 observations and 7 variables.",
+    "NOTE: The data set WORK.USA has 28 observations and 7 variables.",
+    "NOTE: The data set WORK.CARSPEC has 76 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

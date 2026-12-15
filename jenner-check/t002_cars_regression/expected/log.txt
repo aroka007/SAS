@@ -1,0 +1,235 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          * Mock data standing in for the four .xlsx workbooks (asia, europe, usa, carspec);
+4          data asia;
+5            length MAKE $13 MODEL $39 TYPE $8 ORIGIN $8 DRIVETRAIN $8;
+6            infile datalines dsd dlm='|' truncover;
+7            input MAKE $ MODEL $ TYPE $ ORIGIN $ DRIVETRAIN $ MSRP Invoice;
+8            datalines;
+37         ;
+38         run;
+
+NOTE: The data set WORK.ASIA has 28 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         data europe;
+40           length MAKE $13 MODEL $39 TYPE $8 ORIGIN $8 DRIVETRAIN $8;
+41           infile datalines dsd dlm='|' truncover;
+42           input MAKE $ MODEL $ TYPE $ ORIGIN $ DRIVETRAIN $ MSRP Invoice;
+43           datalines;
+64         ;
+65         run;
+
+NOTE: The data set WORK.EUROPE has 20 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         data usa;
+67           length MAKE $13 MODEL $39 TYPE $8 ORIGIN $8 DRIVETRAIN $8;
+68           infile datalines dsd dlm='|' truncover;
+69           input MAKE $ MODEL $ TYPE $ ORIGIN $ DRIVETRAIN $ MSRP Invoice;
+70           datalines;
+99         ;
+100        run;
+
+NOTE: The data set WORK.USA has 28 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101        data carspec;
+102          length MAKE $13 MODEL $39;
+103          infile datalines dsd dlm='|' truncover;
+104          input MAKE $ MODEL $ EngineSize Cylinders Horsepower MPG_City MPG_Highway Weight Wheelbase Length;
+105          datalines;
+182        ;
+183        run;
+
+NOTE: The data set WORK.CARSPEC has 76 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+184
+185
+186        * Concatenation;
+187        data allregion;
+188        	length MAKE $13 MODEL $39;
+189        	set asia europe usa;
+190        run;
+
+NOTE: There were 28 observations read from the data set WORK.ASIA.
+NOTE: There were 20 observations read from the data set WORK.EUROPE.
+NOTE: There were 28 observations read from the data set WORK.USA.
+NOTE: The data set WORK.ALLREGION has 76 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+191
+192        * Merge;
+193        proc sort data=allregion;
+194        	by MAKE MODEL;
+195        run;
+NOTE: There were 76 observations read from the data set WORK.ALLREGION.
+NOTE: The data set WORK.ALLREGION has 76 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+196
+197        proc sort data=carspec;
+198        	by MAKE MODEL;
+199        run;
+NOTE: There were 76 observations read from the data set WORK.CARSPEC.
+NOTE: The data set WORK.CARSPEC has 76 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201        data cars;
+202        	merge allregion carspec;
+203        	by MAKE MODEL;
+204        run;
+
+NOTE: There were 76 observations read from the data set WORK.ALLREGION.
+NOTE: There were 76 observations read from the data set WORK.CARSPEC.
+NOTE: The data set WORK.CARS has 76 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+205
+206
+207        * investigate the categorical variables;
+208        proc freq data=cars;
+209        	tables MAKE TYPE Origin DriveTrain;
+210        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+211
+212
+213
+214
+215        *************************************************;
+216        data prepare;
+217        	set cars;
+218        * extract the number of doors;
+219        	label Noofdr = "Number of doors";
+220        	* method 1;
+221        	/*if find(MODEL, "1dr") then Noofdr = 1;
+222        	else if find(MODEL, "2dr") then Noofdr = 2;
+223        	else if find(MODEL, "3dr") then Noofdr = 3;
+224        	else if find(MODEL, "4dr") then Noofdr = 4;
+225        	else if find(MODEL, "5dr") then Noofdr = 5;*/
+226        	* method 2;
+227        	if find(MODEL, "dr") and not find(MODEL, "dra") then do;
+228        		Noofdr = input(substr(MODEL, find(MODEL, "dr") - 2, 2), best.);
+229        	end;
+230        * Fuel economy;
+231        	Fuel_eco = MPG_City * .55 + MPG_Highway * .45;
+232
+233
+234        * Make dummies for each make - This is only when you want to account for the make, because there are so many makes and makes the regression complex;
+235        	array _charval (38) $200 _temporary_ ("Acura" "Audi" "BMW" "Buick" "Cadillac" "Chevrolet" "Chrysler" "Dodge" "Ford" "GMC"
+236        						"Honda" "Hummer" "Hyundai" "Infiniti" "Isuzu" "Jaguar" "Jeep" "Kia" "Land Rover"
+237        						"Lexus" "Lincoln" "MINI" "Mazda" "Mercedes-B" "Mercury" "Mitsubishi" "Nissan"
+238        						"Oldsmobile" "Pontiac" "Porsche" "Saab" "Saturn" "Scion" "Subaru" "Suzuki" "Toyota"
+239        						"Volkswagen" "Volvo");
+240
+241        	array _var (*) Acura Audi BMW Buick Cadillac Chevrolet Chrysler Dodge Ford GMC
+242        					Honda Hummer Hyundai Infiniti Isuzu Jaguar Jeep Kia Land_Rover
+243        					Lexus Lincoln MINI Mazda Mercedes Mercury Mitsubishi Nissan
+244        					Oldsmobile Pontiac Porsche Saab Saturn Scion Subaru Suzuki Toyota
+245        					Volkswagen Volvo;
+246
+247        	do i = 1 to dim(_var);
+248        		if MAKE = _charval(i) then _var(i) = 1;
+249        		else _var(i) = 0;
+250        	end;
+251
+252        * Make dummies for Type;
+253        	array _type (6) $200 _temporary_ ("Hybrid" "SUV" "Sedan" "Sports" "Truck" "Wagon");
+254        	array _typevar (6) Hybrid SUV Sedan Sports Truck Wagon;
+255        	do i = 1 to 6;
+256        		if TYPE = _type(i) then _typevar(i) = 1;
+257        		else _typevar(i) = 0;
+258        	end;
+259
+260        * Make dummies for origin;
+261        	array _origin (3) $200 _temporary_ ("Asia" "Euro" "USA");
+262        	array _origvar (3) Asia Euro USA;
+263        	do i = 1 to 3;
+264        		if ORIGIN = _origin(i) then _origvar(i) = 1;
+265        		else _origvar(i) = 0;
+266        	end;
+267
+268        * Make dummies for DriveTrain;
+269        	array _DriveTrain (3) $200 _temporary_ ("All" "Front" "Rear");
+270        	array _DTvar (3) ALL FRONT REAR;
+271        	do i = 1 to 3;
+272        		if DriveTrain = _DriveTrain(i) then _DTvar(i) = 1;
+273        		else _DTvar(i) = 0;
+274        	end;
+275        	drop i;
+276        run;
+
+NOTE: There were 76 observations read from the data set WORK.CARS.
+NOTE: The data set WORK.PREPARE has 76 observations and 67 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+277
+278
+279        * First we include every variable;
+280        proc reg data=prepare;
+281        model MSRP = EngineSize -- REAR;
+282        run;
+283        quit;
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   Fuel_eco = 0.55 * mpg_city + 0.45 * mpg_highway
+NOTE:   Volvo = Intercept - acura - audi - bmw - buick - cadillac - chevrolet - chrysler - dodge - ford - gmc - honda - hummer - hyundai - infiniti - isuzu - jaguar - jeep - kia - land_rover - lexus - lincoln - mini - mazda - mercedes - mercury - mitsubishi - nissan - oldsmobile - pontiac - porsche - saab - saturn - scion - subaru - suzuki - toyota - volkswagen
+NOTE:   Hybrid = 0
+NOTE:   Truck = 0
+NOTE:   Wagon = Intercept - suv - sedan - sports
+NOTE:   Asia = acura + honda + hyundai + infiniti + isuzu + kia + lexus + mazda + mitsubishi + nissan + scion + subaru + suzuki + toyota
+NOTE:   Euro = Intercept - acura - buick - cadillac - chevrolet - chrysler - dodge - ford - gmc - honda - hummer - hyundai - infiniti - isuzu - jeep - kia - lexus - lincoln - mazda - mercury - mitsubishi - nissan - oldsmobile - pontiac - saturn - scion - subaru - suzuki - toyota
+NOTE:   USA = buick + cadillac + chevrolet + chrysler + dodge + ford + gmc + hummer + jeep + lincoln + mercury + oldsmobile + pontiac + saturn
+NOTE:   REAR = Intercept - all - front
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+284        * Comment: turn out that we do not have enough number of observations so parameters with DF=B are biased;
+285
+286        * Try out the make first;
+287        proc reg data=prepare;
+288        model MSRP = Acura -- Volvo;
+289        run;
+290        quit;
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   Volvo = Intercept - acura - audi - bmw - buick - cadillac - chevrolet - chrysler - dodge - ford - gmc - honda - hummer - hyundai - infiniti - isuzu - jaguar - jeep - kia - land_rover - lexus - lincoln - mini - mazda - mercedes - mercury - mitsubishi - nissan - oldsmobile - pontiac - porsche - saab - saturn - scion - subaru - suzuki - toyota - volkswagen
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

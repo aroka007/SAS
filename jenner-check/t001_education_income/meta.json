@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_education_income",
+  "source_file": "Education and Income.sas",
+  "source_blob_sha": "867eef6f3b3d9cdeafc6cb14a8d9999e97920955",
+  "source_commit": "f91e6b9d301dd9cdaddf26a2d87b6b9706027e55",
+  "notes": "Median income vs. college graduation by zip: merge, quartile grouping, PROC MEANS. The two .xlsx imports are replaced by small inline datasets with the same column names (zip, median, pop, zip_code, __college_grad_); analysis steps are unchanged."
+}

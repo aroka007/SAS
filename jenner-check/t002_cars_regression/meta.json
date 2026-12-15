@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_cars_regression",
+  "source_file": "cars.sas",
+  "source_blob_sha": "705927ea928e6baf70d2f758282fa8e329b58f16",
+  "source_commit": "f91e6b9d301dd9cdaddf26a2d87b6b9706027e55",
+  "notes": "Car-price pipeline: concatenate regions, merge specs, PROC FREQ, dummy-variable arrays, first two PROC REG models. The four .xlsx imports are replaced by inline datasets (76 rows, their make/type/origin/drivetrain vocabulary); the script is the first 288 lines, through the make-dummies regression."
+}
