@@ -1,0 +1,243 @@
+                                                   The Jenner System              09:22 Tuesday, December 15, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            MAKE          Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            Acura                2        2.63             2         2.63
+                            Audi                 2        2.63             4         5.26
+                            BMW                  2        2.63             6         7.89
+                            Buick                2        2.63             8        10.53
+                            Cadillac             2        2.63            10        13.16
+                            Chevrolet            2        2.63            12        15.79
+                            Chrysler             2        2.63            14        18.42
+                            Dodge                2        2.63            16        21.05
+                            Ford                 2        2.63            18        23.68
+                            GMC                  2        2.63            20        26.32
+                            Honda                2        2.63            22        28.95
+                            Hummer               2        2.63            24        31.58
+                            Hyundai              2        2.63            26        34.21
+                            Infiniti             2        2.63            28        36.84
+                            Isuzu                2        2.63            30        39.47
+                            Jaguar               2        2.63            32        42.11
+                            Jeep                 2        2.63            34        44.74
+                            Kia                  2        2.63            36        47.37
+                            Land Rover           2        2.63            38        50.00
+                            Lexus                2        2.63            40        52.63
+                            Lincoln              2        2.63            42        55.26
+                            MINI                 2        2.63            44        57.89
+                            Mazda                2        2.63            46        60.53
+                            Mercedes-B           2        2.63            48        63.16
+                            Mercury              2        2.63            50        65.79
+                            Mitsubishi           2        2.63            52        68.42
+                            Nissan               2        2.63            54        71.05
+                            Oldsmobile           2        2.63            56        73.68
+                            Pontiac              2        2.63            58        76.32
+                            Porsche              2        2.63            60        78.95
+                            Saab                 2        2.63            62        81.58
+                            Saturn               2        2.63            64        84.21
+                            Scion                2        2.63            66        86.84
+                            Subaru               2        2.63            68        89.47
+                            Suzuki               2        2.63            70        92.11
+                            Toyota               2        2.63            72        94.74
+                            Volkswagen           2        2.63            74        97.37
+                            Volvo                2        2.63            76       100.00
+
+                                                                 Cumulative    Cumulative
+                              TYPE      Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              SUV             19       25.00            19        25.00
+                              Sedan           18       23.68            37        48.68
+                              Sports          20       26.32            57        75.00
+                              Wagon           19       25.00            76       100.00
+
+                                                                 Cumulative    Cumulative
+                              ORIGIN    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Asia            28       36.84            28        36.84
+                              Euro            20       26.32            48        63.16
+                              USA             28       36.84            76       100.00
+
+                                                                   Cumulative    Cumulative
+                            DRIVETRAIN    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            All                 18       23.68            18        23.68
+                            Front               27       35.53            45        59.21
+                            Rear                31       40.79            76       100.00
+
+                                                   The Jenner System              09:22 Tuesday, December 15, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: MSRP                                                
+
+                                         Number of Observations Read        76
+                                         Number of Observations Used        76
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                  51  6283201756  123200034     74.76    <.0001
+                          Error                  24    39548894    1647871                    
+                          Corrected Total        75  6322750650                               
+
+                               Root MSE          1283.69412    R-Square            0.9937
+                               Dependent Mean   41876.05263    Adj R-Sq            0.9805
+                               Coeff Var            3.06546
+
+                                                                                                                                                                                                                                                                                                                                                                   
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.                                                                                                                                                                            
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                                                                                                                                                                                                       
+Fuel_eco = 0.55 * MPG_City + 0.45 * MPG_Highway                                                                                                                                                                                                                                                                                                                    
+Volvo = Intercept - Acura - Audi - BMW - Buick - Cadillac - Chevrolet - Chrysler - Dodge - Ford - GMC - Honda - Hummer - Hyundai - Infiniti - Isuzu - Jaguar - Jeep - Kia - Land_Rover - Lexus - Lincoln - MINI - Mazda - Mercedes - Mercury - Mitsubishi - Nissan - Oldsmobile - Pontiac - Porsche - Saab - Saturn - Scion - Subaru - Suzuki - Toyota - Volkswagen
+Hybrid = 0                                                                                                                                                                                                                                                                                                                                                         
+Truck = 0                                                                                                                                                                                                                                                                                                                                                          
+Wagon = Intercept - SUV - Sedan - Sports                                                                                                                                                                                                                                                                                                                           
+Asia = Acura + Honda + Hyundai + Infiniti + Isuzu + Kia + Lexus + Mazda + Mitsubishi + Nissan + Scion + Subaru + Suzuki + Toyota                                                                                                                                                                                                                                   
+Euro = Intercept - Acura - Buick - Cadillac - Chevrolet - Chrysler - Dodge - Ford - GMC - Honda - Hummer - Hyundai - Infiniti - Isuzu - Jeep - Kia - Lexus - Lincoln - Mazda - Mercury - Mitsubishi - Nissan - Oldsmobile - Pontiac - Saturn - Scion - Subaru - Suzuki - Toyota                                                                                    
+USA = Buick + Cadillac + Chevrolet + Chrysler + Dodge + Ford + GMC + Hummer + Jeep + Lincoln + Mercury + Oldsmobile + Pontiac + Saturn                                                                                                                                                                                                                             
+REAR = Intercept - ALL - FRONT                                                                                                                                                                                                                                                                                                                                     
+
+                                                  Parameter Estimates                                
+
+                                                            Parameter    Standard                    
+                  Variable     Label                  DF     Estimate       Error   t Value  Pr > |t|
+                  -----------  ---------------  --------  -----------  ----------  --------  --------
+                  Intercept    Intercept               B        14904  9605.46266      1.55    0.1338
+                  EngineSize                           1   5515.88807  2253.20919      2.45    0.0221
+                  Cylinders                            1    155.78207   454.72839      0.34    0.7349
+                  Horsepower                           1     44.17009    20.61115      2.14    0.0425
+                  MPG_City                             B     37.48057   246.23439      0.15    0.8803
+                  MPG_Highway                          B     51.41664   176.80290      0.29    0.7737
+                  Weight                               1     -2.91074     2.80325     -1.04    0.3095
+                  Wheelbase                            1     37.36330    30.43457      1.23    0.2315
+                  Length                               1     -7.56977    15.51926     -0.49    0.6301
+                  Noofdr       Number of doors         1     11.69000   235.86925      0.05    0.9609
+                  Fuel_eco                             0            0           .         .         .
+                  Acura                                B  -2447.00487  1654.41888     -1.48    0.1521
+                  Audi                                 B    219.54417  1379.94457      0.16    0.8749
+                  BMW                                  B   -452.16701  1522.44822     -0.30    0.7690
+                  Buick                                B    603.16924  1903.29790      0.32    0.7541
+                  Cadillac                             B   1098.81210  1788.26833      0.61    0.5447
+                  Chevrolet                            B   -789.57485  1495.05530     -0.53    0.6023
+                  Chrysler                             B   -767.72877  1473.02743     -0.52    0.6070
+                  Dodge                                B   -560.67066  1576.37010     -0.36    0.7252
+                  Ford                                 B    390.61636  1677.94656      0.23    0.8179
+                  GMC                                  B    929.61007  1713.23905      0.54    0.5924
+                  Honda                                B   -648.24761  1675.94063     -0.39    0.7023
+                  Hummer                               B   -255.79202  1795.75747     -0.14    0.8879
+                  Hyundai                              B   -444.62273  1888.01654     -0.24    0.8158
+                  Infiniti                             B    163.39151  1511.30929      0.11    0.9148
+                  Isuzu                                B   -549.24128  1572.33465     -0.35    0.7299
+                  Jaguar                               B  -1214.53181  1823.91766     -0.67    0.5118
+                  Jeep                                 B   1023.91900  1471.07872      0.70    0.4931
+                  Kia                                  B   -821.05971  1605.81750     -0.51    0.6138
+                  Land_Rover                           B    495.73961  1491.99067      0.33    0.7426
+                  Lexus                                B  -1744.62231  1750.88959     -1.00    0.3290
+                  Lincoln                              B    626.64922  1758.05483      0.36    0.7246
+                  MINI                                 B   -635.46375  1483.38541     -0.43    0.6722
+                  Mazda                                B  -2116.45135  1673.69630     -1.26    0.2182
+                  Mercedes                             B    143.98634  1631.44459      0.09    0.9304
+                  Mercury                              B  -1370.20518  1854.53775     -0.74    0.4672
+                  Mitsubishi                           B   2509.33205  1638.96961      1.53    0.1388
+                  Nissan                               B  -1324.11225  1550.13963     -0.85    0.4014
+                  Oldsmobile                           B  -1030.29839  1845.57814     -0.56    0.5818
+                  Pontiac                              B   -593.73965  1767.68353     -0.34    0.7399
+                  Porsche                              B   1103.75569  1469.24873      0.75    0.4598
+                  Saab                                 B   -654.32262  1576.92152     -0.41    0.6819
+                  Saturn                               B   -747.27840  1639.55247     -0.46    0.6526
+                  Scion                                B  -1828.35732  1500.20537     -1.22    0.2348
+                  Subaru                               B   1281.55414  1560.28106      0.82    0.4195
+                  Suzuki                               B    483.96019  1588.69398      0.30    0.7633
+                  Toyota                               B  -2198.68585  1815.23797     -1.21    0.2376
+                  Volkswagen                           B   -454.29133  1826.33356     -0.25    0.8057
+                  Volvo                                0            0           .         .         .
+                  Hybrid                               0            0           .         .         .
+                  SUV                                  B   1096.35386   853.71007      1.28    0.2113
+                  Sedan                                B   1163.98857   698.79105      1.67    0.1088
+                  Sports                               B   -122.17700   692.55412     -0.18    0.8614
+                  Truck                                0            0           .         .         .
+                  Wagon                                0            0           .         .         .
+                  Asia                                 0            0           .         .         .
+                  Euro                                 0            0           .         .         .
+                  USA                                  0            0           .         .         .
+                  ALL                                  B    239.67433   856.30490      0.28    0.7820
+                  FRONT                                B   -111.72118   622.15906     -0.18    0.8590
+                  REAR                                 0            0           .         .         .
+
+
+                                                   The Jenner System              09:22 Tuesday, December 15, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: MSRP                                                
+
+                                         Number of Observations Read        76
+                                         Number of Observations Used        76
+
+                                                 Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares    Square   F Value    Pr > F
+                          ---------------  --------  ----------  --------  --------  --------
+                          Model                  37  2905756998  78533973      0.87    0.6591
+                          Error                  38  3416993652  89920886                    
+                          Corrected Total        75  6322750650                              
+
+                               Root MSE          9482.66237    R-Square            0.4596
+                               Dependent Mean   41876.05263    Adj R-Sq           -0.0666
+                               Coeff Var           22.64459
+
+                                                                                                                                                                                                                                                                                                                                                                   
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.                                                                                                                                                                            
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                                                                                                                                                                                                       
+Volvo = Intercept - Acura - Audi - BMW - Buick - Cadillac - Chevrolet - Chrysler - Dodge - Ford - GMC - Honda - Hummer - Hyundai - Infiniti - Isuzu - Jaguar - Jeep - Kia - Land_Rover - Lexus - Lincoln - MINI - Mazda - Mercedes - Mercury - Mitsubishi - Nissan - Oldsmobile - Pontiac - Porsche - Saab - Saturn - Scion - Subaru - Suzuki - Toyota - Volkswagen
+
+                                                  Parameter Estimates                       
+
+                                                   Parameter    Standard                    
+                           Variable          DF     Estimate       Error   t Value  Pr > |t|
+                           ----------  --------  -----------  ----------  --------  --------
+                           Intercept          B        52806  6705.25486      7.88    <.0001
+                           Acura              B       -12663  9482.66237     -1.34    0.1897
+                           Audi               B  -3376.50000  9482.66237     -0.36    0.7238
+                           BMW                B       -16534  9482.66237     -1.74    0.0893
+                           Buick              B  -7937.00000  9482.66237     -0.84    0.4078
+                           Cadillac           B       -23497  9482.66237     -2.48    0.0178
+                           Chevrolet          B       -14425  9482.66237     -1.52    0.1365
+                           Chrysler           B  -7375.50000  9482.66237     -0.78    0.4415
+                           Dodge              B       -17095  9482.66237     -1.80    0.0794
+                           Ford               B       -17291  9482.66237     -1.82    0.0761
+                           GMC                B       -24204  9482.66237     -2.55    0.0148
+                           Honda              B       -11574  9482.66237     -1.22    0.2298
+                           Hummer             B   -802.50000  9482.66237     -0.08    0.9330
+                           Hyundai            B  -3202.50000  9482.66237     -0.34    0.7374
+                           Infiniti           B  -9051.50000  9482.66237     -0.95    0.3458
+                           Isuzu              B       -10155  9482.66237     -1.07    0.2910
+                           Jaguar             B       -10441  9482.66237     -1.10    0.2778
+                           Jeep               B  -4227.00000  9482.66237     -0.45    0.6583
+                           Kia                B  -5450.00000  9482.66237     -0.57    0.5689
+                           Land_Rover         B  -6693.00000  9482.66237     -0.71    0.4846
+                           Lexus              B  -8687.00000  9482.66237     -0.92    0.3654
+                           Lincoln            B       -17466  9482.66237     -1.84    0.0733
+                           MINI               B  -5824.50000  9482.66237     -0.61    0.5427
+                           Mazda              B       -13111  9482.66237     -1.38    0.1748
+                           Mercedes           B  -4208.00000  9482.66237     -0.44    0.6597
+                           Mercury            B  -8712.00000  9482.66237     -0.92    0.3640
+                           Mitsubishi         B  -2645.00000  9482.66237     -0.28    0.7818
+                           Nissan             B       -19660  9482.66237     -2.07    0.0450
+                           Oldsmobile         B  -8907.50000  9482.66237     -0.94    0.3535
+                           Pontiac            B       -17167  9482.66237     -1.81    0.0782
+                           Porsche            B       -14040  9482.66237     -1.48    0.1470
+                           Saab               B       -15949  9482.66237     -1.68    0.1008
+                           Saturn             B       -12927  9482.66237     -1.36    0.1808
+                           Scion              B       -18878  9482.66237     -1.99    0.0537
+                           Subaru             B       -13336  9482.66237     -1.41    0.1677
+                           Suzuki             B  -3315.00000  9482.66237     -0.35    0.7286
+                           Toyota             B       -17238  9482.66237     -1.82    0.0770
+                           Volkswagen         B  -7268.00000  9482.66237     -0.77    0.4481
+                           Volvo              0            0           .         .         .
+
